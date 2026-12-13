@@ -121,3 +121,26 @@ export function checkGrammar(payload: {
     body: JSON.stringify(payload),
   });
 }
+
+export interface PronunciationCoachResponse {
+  target_text: string;
+  syllable_breakdown: string;
+  simple_pronunciation_guide: string;
+  mouth_tongue_tips_en: string;
+  mouth_tongue_tips_am: string;
+  common_amharic_speaker_pitfall: string;
+  qualitative_feedback_en: string;
+  qualitative_feedback_am: string;
+  practice_drill: string;
+}
+
+export function coachPronunciation(payload: {
+  target_text: string;
+  spoken_attempt?: string;
+  cefr_level: CEFRLevel;
+}): Promise<PronunciationCoachResponse> {
+  return apiFetch<PronunciationCoachResponse>("/api/v1/assessment/pronunciation", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
